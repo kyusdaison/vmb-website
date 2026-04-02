@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VMB Logo v2 — Dynamic Voices</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #060e1a;
+    color: #e0e8f0;
+    min-height: 100vh;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 60px 24px; }
+
+  h1 {
+    font-size: 28px; font-weight: 700; margin-bottom: 6px;
+    background: linear-gradient(90deg, #2299ee, #00cc66, #ee3344);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .subtitle { color: #5a7a9a; font-size: 14px; margin-bottom: 52px; letter-spacing: 0.5px; }
+
+  .section { margin-bottom: 52px; }
+  .label {
+    font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 16px;
+    background: linear-gradient(90deg, #2299ee, #00aa66);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card {
+    border-radius: 16px; padding: 48px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.2s;
+  }
+  .card:hover { transform: scale(1.005); }
+
+  .dark-card {
+    background: linear-gradient(135deg, #0a1628 0%, #0f2035 100%);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.03);
+  }
+  .light-card {
+    background: #f4f6f8;
+    border-color: #dde3ea;
+  }
+  .mid-card {
+    background: #1a2a3e;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  .card img { max-width: 100%; height: auto; }
+
+  .row { display: flex; gap: 24px; }
+  .row > .section { flex: 1; }
+
+  .specs {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 36px; margin-top: 52px;
+  }
+  .specs h3 { font-size: 18px; font-weight: 600; margin-bottom: 20px; color: #e0e8f0; }
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .spec-item h4 {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #5a7a9a;
+    margin-bottom: 8px;
+  }
+  .spec-item p { font-size: 14px; color: #a0b4c8; line-height: 1.7; }
+
+  .palette { display: flex; gap: 12px; margin-top: 8px; }
+  .swatch {
+    width: 44px; height: 44px; border-radius: 10px; position: relative;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .swatch-label { font-size: 9px; color: #5a7a9a; margin-top: 4px; text-align: center; }
+
+  .comparison {
+    margin-top: 52px; padding: 36px;
+    background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+  }
+  .comparison h3 { font-size: 18px; font-weight: 600; margin-bottom: 24px; color: #e0e8f0; }
+  .compare-row { display: flex; gap: 24px; align-items: center; }
+  .compare-row .compare-item { flex: 1; text-align: center; }
+  .compare-row .compare-item .compare-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #5a7a9a;
+    margin-top: 12px;
+  }
+  .compare-row .compare-item .card { padding: 24px; }
+  .arrow { font-size: 24px; color: #2a4a6a; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>VMB Logo System v2</h1>
+  <p class="subtitle">Dynamic Voices — Waveform Identity with Vanuatu Flag Colors</p>
+
+  <!-- Primary on dark -->
+  <div class="section">
+    <div class="label">Primary Logo — Dark Background</div>
+    <div class="card dark-card">
+      <img src="VMB_Logo_v2.svg" alt="VMB Logo v2" style="height: 180px;">
+    </div>
+  </div>
+
+  <!-- With built-in background -->
+  <div class="section">
+    <div class="label">Self-Contained Dark Version (with background)</div>
+    <div class="card" style="background: transparent; padding: 0; border: none;">
+      <img src="VMB_Logo_v2_Dark.svg" alt="VMB Logo v2 Dark" style="width: 100%; border-radius: 12px;">
+    </div>
+  </div>
+
+  <!-- On light background -->
+  <div class="section">
+    <div class="label">On Light Background</div>
+    <div class="card light-card">
+      <img src="VMB_Logo_v2.svg" alt="VMB Logo v2 on light" style="height: 180px;">
+    </div>
+  </div>
+
+  <!-- Icon + palette row -->
+  <div class="row">
+    <div class="section">
+      <div class="label">App Icon / Favicon</div>
+      <div class="card dark-card" style="padding: 36px;">
+        <img src="VMB_Icon_v2.svg" alt="VMB Icon" style="height: 120px;">
+      </div>
+    </div>
+    <div class="section">
+      <div class="label">Brand Palette</div>
+      <div class="card dark-card" style="flex-direction: column; align-items: flex-start; padding: 32px;">
+        <div class="palette">
+          <div>
+            <div class="swatch" style="background: #0077cc;"></div>
+            <div class="swatch-label">Blue</div>
+          </div>
+          <div>
+            <div class="swatch" style="background: #00aa66;"></div>
+            <div class="swatch-label">Green</div>
+          </div>
+          <div>
+            <div class="swatch" style="background: #cc2233;"></div>
+            <div class="swatch-label">Red</div>
+          </div>
+          <div>
+            <div class="swatch" style="background: #0a1628;"></div>
+            <div class="swatch-label">Dark BG</div>
+          </div>
+          <div>
+            <div class="swatch" style="background: #88aacc;"></div>
+            <div class="swatch-label">Accent</div>
+          </div>
+        </div>
+        <p style="font-size: 12px; color: #5a7a9a; margin-top: 16px; line-height: 1.6;">
+          Colors derived from the Vanuatu national flag:<br>
+          Blue (ocean), Green (islands), Red (blood/unity)
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Before/After comparison -->
+  <div class="comparison">
+    <h3>Before → After</h3>
+    <div class="compare-row">
+      <div class="compare-item">
+        <div class="card dark-card" style="padding: 24px;">
+          <img src="VMB_Logo.svg" alt="V1 Logo" style="height: 80px;">
+        </div>
+        <div class="compare-label">V1 — Navy + Orange</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="compare-item">
+        <div class="card dark-card" style="padding: 24px;">
+          <img src="VMB_Logo_v2.svg" alt="V2 Logo" style="height: 100px;">
+        </div>
+        <div class="compare-label">V2 — Dynamic Voices</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Specs -->
+  <div class="specs">
+    <h3>Design Specifications</h3>
+    <div class="spec-grid">
+      <div class="spec-item">
+        <h4>Concept</h4>
+        <p>VMB letters constructed with bold strokes, flanked by audio waveforms that pulse outward — blue on the left, red on the right. Green audio equalizer bars at center bridge the V and M. The whole mark reads as a living broadcast signal.</p>
+      </div>
+      <div class="spec-item">
+        <h4>Color System</h4>
+        <p>Three-color gradient derived from the Vanuatu flag: Blue (#0077cc) for the Pacific Ocean, Green (#00aa66) for the islands, Red (#cc2233) for unity and lifeblood. Applied as a continuous left-to-right gradient across the letterforms.</p>
+      </div>
+      <div class="spec-item">
+        <h4>Typography</h4>
+        <p>Inter (700) for "VANUATU MEDIA BUREAU" with generous letter-spacing for authority. Inter (400) for the "DYNAMIC VOICES" tagline in a muted accent blue (#88aacc).</p>
+      </div>
+      <div class="spec-item">
+        <h4>Usage</h4>
+        <p>Best on dark backgrounds (#0a1628 – #0f2035). The self-contained dark version includes its own background for use on any surface. Icon version works as favicon, app icon, and social avatar.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

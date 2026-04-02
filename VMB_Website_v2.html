@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanuatu Media Bureau — The Voice, Identity, and Narrative of a Nation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   VANUATU MEDIA BUREAU v2 — Full Enhanced BBC-Inspired Design
+   ═══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #1a2332;
+  --navy-light: #2a3a4e;
+  --navy-mid: #223040;
+  --orange: #d4842a;
+  --orange-hover: #e8952f;
+  --gold: #c9a84c;
+  --red: #c8102e;
+  --green: #1a8a5a;
+  --white: #ffffff;
+  --off-white: #f4f4f4;
+  --bg-section: #f0f0f0;
+  --text-dark: #1a1a1a;
+  --text-mid: #555555;
+  --text-light: #888888;
+  --border: #e0e0e0;
+  --card-bg: #ffffff;
+  --max-width: 1280px;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+  --shadow-md: 0 6px 20px rgba(0,0,0,0.1);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.15);
+  --radius: 6px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── DARK MODE ───────────────────────────────────────── */
+[data-theme="dark"] {
+  --off-white: #0f1923;
+  --bg-section: #141f2b;
+  --text-dark: #e8e8e8;
+  --text-mid: #a0a8b4;
+  --text-light: #6a7280;
+  --border: #2a3a4e;
+  --card-bg: #1a2a3a;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.2);
+  --shadow-md: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-dark);
+  background: var(--off-white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font-family: var(--font-sans); cursor: pointer; }
+
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 20px; }
+.sr-only { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0); }
+
+/* ─── SCROLL ANIMATIONS ──────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── TOP BAR ─────────────────────────────────────────── */
+.top-bar {
+  background: var(--navy);
+  color: rgba(255,255,255,0.7);
+  font-size: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.top-bar .container { display:flex; justify-content:space-between; align-items:center; }
+.top-bar-left { display:flex; gap:18px; align-items:center; }
+.top-bar-left span { display:flex; align-items:center; gap:5px; }
+.top-bar-right { display:flex; gap:12px; align-items:center; }
+.top-bar a { transition: color 0.2s; }
+.top-bar a:hover { color: var(--orange); }
+.live-dot {
+  width:7px; height:7px; background:var(--red); border-radius:50%;
+  display:inline-block; animation: pulse 1.8s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* Language switcher */
+.lang-switch { display:flex; gap:2px; }
+.lang-btn {
+  background: none; border:1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.6); padding:2px 8px; border-radius:3px;
+  font-size:11px; cursor:pointer; transition: all 0.2s;
+}
+.lang-btn.active, .lang-btn:hover {
+  background: var(--orange); color:var(--white); border-color:var(--orange);
+}
+
+/* Dark mode toggle */
+.theme-toggle {
+  background: none; border:1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.7); width:28px; height:28px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-size:14px;
+  cursor:pointer; transition: all 0.2s;
+}
+.theme-toggle:hover { background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.4); }
+
+/* ─── HEADER ──────────────────────────────────────────── */
+.site-header {
+  background: var(--navy);
+  position: sticky; top:0; z-index:1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  transition: box-shadow 0.3s;
+}
+.site-header.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+.header-main { display:flex; align-items:center; justify-content:space-between; padding:12px 0; }
+.logo-group { display:flex; align-items:center; gap:14px; cursor:pointer; }
+.logo-mark {
+  width:48px; height:48px; background:var(--orange); border-radius:6px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-serif); font-weight:900; font-size:20px;
+  color:var(--white); letter-spacing:-1px; flex-shrink:0;
+  transition: transform 0.3s;
+}
+.logo-group:hover .logo-mark { transform: scale(1.05); }
+.logo-text h1 {
+  font-family:var(--font-serif); font-size:22px; font-weight:700;
+  color:var(--white); line-height:1.1; letter-spacing:0.5px;
+}
+.logo-text .tagline {
+  font-size:10.5px; color:var(--gold); letter-spacing:2px;
+  text-transform:uppercase; font-weight:500; margin-top:2px;
+}
+.header-actions { display:flex; align-items:center; gap:10px; }
+.header-btn {
+  background:none; border:1px solid rgba(255,255,255,0.2);
+  color:var(--white); padding:8px 14px; border-radius:4px;
+  font-size:13px; transition: all 0.2s; display:flex; align-items:center; gap:6px;
+}
+.header-btn:hover { background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.4); }
+.hamburger {
+  display:none; background:none; border:none; color:var(--white);
+  padding:8px; cursor:pointer; flex-direction:column; gap:5px;
+}
+.hamburger span {
+  display:block; width:22px; height:2px; background:var(--white);
+  border-radius:2px; transition: all 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+/* ─── NAVIGATION ──────────────────────────────────────── */
+.main-nav { background:var(--navy-light); border-top:1px solid rgba(255,255,255,0.08); }
+.nav-scroll {
+  display:flex; gap:0; overflow-x:auto; scrollbar-width:none;
+}
+.nav-scroll::-webkit-scrollbar { display:none; }
+.nav-link {
+  display:block; padding:11px 20px; font-size:14px; font-weight:500;
+  color:rgba(255,255,255,0.75); white-space:nowrap;
+  transition: all 0.2s; border-bottom:3px solid transparent; letter-spacing:0.2px;
+  cursor:pointer;
+}
+.nav-link:hover { color:var(--white); background:rgba(255,255,255,0.05); }
+.nav-link.active { color:var(--white); border-bottom-color:var(--orange); font-weight:600; }
+
+/* Mobile nav overlay */
+.mobile-nav-overlay {
+  display:none; position:fixed; top:0; left:0; right:0; bottom:0;
+  background:rgba(0,0,0,0.6); z-index:999; opacity:0;
+  transition: opacity 0.3s;
+}
+.mobile-nav-overlay.open { opacity:1; }
+.mobile-nav {
+  position:fixed; top:0; right:-300px; width:300px; height:100%;
+  background:var(--navy); z-index:1001; transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+  overflow-y:auto; padding-top:70px;
+}
+.mobile-nav.open { right:0; }
+.mobile-nav a {
+  display:block; padding:14px 24px; color:rgba(255,255,255,0.8);
+  font-size:15px; border-bottom:1px solid rgba(255,255,255,0.06);
+  transition: all 0.2s;
+}
+.mobile-nav a:hover, .mobile-nav a.active {
+  color:var(--orange); background:rgba(255,255,255,0.03);
+}
+.mobile-nav-close {
+  position:absolute; top:18px; right:18px; background:none; border:none;
+  color:var(--white); font-size:28px; cursor:pointer; padding:4px;
+}
+
+/* ─── SEARCH MODAL ────────────────────────────────────── */
+.search-overlay {
+  position:fixed; top:0; left:0; right:0; bottom:0;
+  background:rgba(0,0,0,0.85); z-index:2000;
+  display:none; align-items:flex-start; justify-content:center;
+  padding-top:120px; opacity:0; transition: opacity 0.3s;
+}
+.search-overlay.open { display:flex; opacity:1; }
+.search-box {
+  width:90%; max-width:680px; background:var(--white); border-radius:12px;
+  padding:8px; box-shadow: var(--shadow-lg);
+  transform: translateY(-20px); transition: transform 0.3s;
+}
+.search-overlay.open .search-box { transform:translateY(0); }
+[data-theme="dark"] .search-box { background:var(--navy-light); }
+.search-input-wrap { display:flex; align-items:center; gap:12px; padding:8px 16px; }
+.search-input-wrap svg { width:22px; height:22px; color:var(--text-light); flex-shrink:0; }
+.search-input {
+  flex:1; border:none; background:none; font-size:18px; padding:8px 0;
+  color:var(--text-dark); outline:none; font-family:var(--font-sans);
+}
+.search-input::placeholder { color:var(--text-light); }
+.search-close {
+  background:none; border:none; color:var(--text-light); font-size:14px;
+  cursor:pointer; padding:6px 12px; border-radius:4px; transition:all 0.2s;
+}
+.search-close:hover { background:var(--bg-section); color:var(--text-dark); }
+.search-suggestions { padding:8px 16px 16px; border-top:1px solid var(--border); }
+.search-suggestions h4 {
+  font-size:11px; text-transform:uppercase; letter-spacing:1.5px;
+  color:var(--text-light); margin-bottom:10px; font-weight:600;
+}
+.search-suggestions a {
+  display:block; padding:8px 12px; border-radius:6px; font-size:14px;
+  color:var(--text-mid); transition: all 0.2s;
+}
+.search-suggestions a:hover { background:var(--bg-section); color:var(--orange); }
+
+/* ─── BREAKING TICKER ─────────────────────────────────── */
+.ticker-bar {
+  background:var(--red); color:var(--white); padding:8px 0;
+  font-size:13px; font-weight:600; overflow:hidden;
+}
+.ticker-bar .container { display:flex; align-items:center; gap:14px; }
+.ticker-label {
+  background:rgba(0,0,0,0.25); padding:3px 12px; border-radius:3px;
+  font-size:11px; letter-spacing:1.5px; text-transform:uppercase; flex-shrink:0;
+}
+.ticker-content { overflow:hidden; flex:1; }
+.ticker-text { white-space:nowrap; animation:scroll-ticker 32s linear infinite; }
+@keyframes scroll-ticker { 0%{transform:translateX(80%)} 100%{transform:translateX(-100%)} }
+
+/* ─── HERO ────────────────────────────────────────────── */
+.hero-section { padding:24px 0 0; }
+.hero-grid { display:grid; grid-template-columns:1.6fr 1fr; gap:20px; }
+.hero-main {
+  position:relative; border-radius:var(--radius); overflow:hidden;
+  background:var(--navy); min-height:460px; cursor:pointer;
+}
+.hero-main::after {
+  content:''; position:absolute; top:0; left:0; right:0; bottom:0;
+  background:rgba(0,0,0,0); transition: background 0.3s;
+}
+.hero-main:hover::after { background:rgba(0,0,0,0.1); }
+.hero-main .hero-img { width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; }
+.hero-main .hero-overlay {
+  position:absolute; bottom:0; left:0; right:0; z-index:1;
+  background:linear-gradient(transparent, rgba(0,0,0,0.88)); padding:40px 30px 30px;
+}
+.category-tag {
+  display:inline-block; background:var(--orange); color:var(--white);
+  font-size:11px; font-weight:700; padding:4px 10px; border-radius:3px;
+  text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;
+  transition: background 0.2s;
+}
+.category-tag:hover { background:var(--orange-hover); }
+.category-tag-text {
+  display:inline-block; font-size:11px; font-weight:700; color:var(--orange);
+  text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;
+}
+.hero-main h2 {
+  font-family:var(--font-serif); font-size:32px; font-weight:700;
+  color:var(--white); line-height:1.2; margin-bottom:10px;
+  transition: color 0.2s;
+}
+.hero-main:hover h2 { color:var(--gold); }
+.hero-main p { color:rgba(255,255,255,0.8); font-size:15px; line-height:1.5; }
+.hero-meta { margin-top:12px; font-size:12px; color:rgba(255,255,255,0.5); }
+
+.hero-sidebar { display:flex; flex-direction:column; gap:20px; }
+.hero-side-card {
+  flex:1; border-radius:var(--radius); overflow:hidden;
+  position:relative; background:var(--navy); min-height:140px; cursor:pointer;
+}
+.hero-side-card::after {
+  content:''; position:absolute; top:0; left:0; right:0; bottom:0;
+  background:rgba(0,0,0,0); transition:background 0.3s; z-index:0;
+}
+.hero-side-card:hover::after { background:rgba(0,0,0,0.1); }
+.hero-side-card .side-overlay {
+  position:absolute; bottom:0; left:0; right:0; z-index:1;
+  background:linear-gradient(transparent, rgba(0,0,0,0.82)); padding:20px 18px 16px;
+}
+.hero-side-card h3 {
+  font-family:var(--font-serif); font-size:18px; font-weight:600;
+  color:var(--white); line-height:1.25; transition: color 0.2s;
+}
+.hero-side-card:hover h3 { color:var(--gold); }
+
+/* ─── SECTION HEADERS ─────────────────────────────────── */
+.section-header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:20px; padding-bottom:12px; border-bottom:1px solid var(--border);
+}
+.section-header h2 {
+  font-family:var(--font-serif); font-size:24px; font-weight:700;
+  color:var(--text-dark); padding-left:14px; border-left:4px solid var(--orange);
+}
+.see-all {
+  font-size:13px; font-weight:600; color:var(--orange);
+  transition:color 0.2s; display:flex; align-items:center; gap:4px;
+}
+.see-all:hover { color:var(--orange-hover); }
+.see-all svg { width:14px; height:14px; transition:transform 0.2s; }
+.see-all:hover svg { transform:translateX(3px); }
+
+/* ─── NEWS FILTER TABS ────────────────────────────────── */
+.filter-tabs {
+  display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap;
+}
+.filter-tab {
+  padding:6px 16px; border-radius:20px; font-size:13px; font-weight:500;
+  border:1px solid var(--border); background:var(--card-bg); color:var(--text-mid);
+  cursor:pointer; transition: all 0.2s;
+}
+.filter-tab:hover { border-color:var(--orange); color:var(--orange); }
+.filter-tab.active {
+  background:var(--orange); color:var(--white); border-color:var(--orange);
+}
+
+/* ─── NEWS CARDS ──────────────────────────────────────── */
+.news-section { padding:32px 0; }
+.news-grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+
+.news-card {
+  background:var(--card-bg); border-radius:var(--radius); overflow:hidden;
+  box-shadow:var(--shadow-sm); transition:box-shadow var(--transition),transform var(--transition);
+  cursor:pointer; position:relative;
+}
+.news-card:hover { box-shadow:var(--shadow-md); transform:translateY(-3px); }
+.news-card .card-img-wrap {
+  position:relative; overflow:hidden; height:190px;
+}
+.news-card .card-img-wrap .card-img-ph {
+  height:100%; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.news-card:hover .card-img-wrap .card-img-ph { transform:scale(1.05); }
+.card-body { padding:18px; }
+.card-body h3 {
+  font-family:var(--font-serif); font-size:19px; font-weight:600;
+  line-height:1.3; margin-bottom:8px; color:var(--text-dark); transition:color 0.2s;
+}
+.card-body h3:hover { color:var(--orange); }
+.card-body p { font-size:14px; color:var(--text-mid); line-height:1.55; margin-bottom:10px; }
+.card-meta {
+  font-size:12px; color:var(--text-light); display:flex; align-items:center; gap:12px;
+}
+.card-meta .author { font-weight:600; color:var(--text-mid); }
+
+/* Horizontal card */
+.news-card-h {
+  display:grid; grid-template-columns:220px 1fr;
+  background:var(--card-bg); border-radius:var(--radius); overflow:hidden;
+  box-shadow:var(--shadow-sm); transition:all var(--transition); cursor:pointer;
+}
+.news-card-h:hover { box-shadow:var(--shadow-md); transform:translateX(4px); }
+.news-card-h .card-img-wrap { height:100%; min-height:140px; overflow:hidden; }
+.news-card-h .card-img-wrap .card-img-ph {
+  height:100%; transition:transform 0.5s;
+}
+.news-card-h:hover .card-img-wrap .card-img-ph { transform:scale(1.05); }
+.news-card-h .card-body { padding:16px 18px; display:flex; flex-direction:column; justify-content:center; }
+.news-card-h .card-body h3 { font-size:17px; }
+
+/* ─── TWO COLUMN LAYOUT ──────────────────────────────── */
+.two-col-section { padding:32px 0; }
+.two-col-grid { display:grid; grid-template-columns:2fr 1fr; gap:32px; }
+
+/* Sidebar widgets */
+.sidebar-widget {
+  background:var(--card-bg); border-radius:var(--radius); padding:22px;
+  margin-bottom:22px; box-shadow:var(--shadow-sm);
+}
+.sidebar-widget h3 {
+  font-family:var(--font-serif); font-size:18px; font-weight:700;
+  margin-bottom:16px; padding-bottom:10px; border-bottom:2px solid var(--orange);
+  color:var(--text-dark);
+}
+.most-read-list { list-style:none; }
+.most-read-list li {
+  display:flex; align-items:flex-start; gap:14px;
+  padding:12px 0; border-bottom:1px solid var(--border);
+  transition: transform 0.2s;
+}
+.most-read-list li:hover { transform:translateX(4px); }
+.most-read-list li:last-child { border-bottom:none; }
+.most-read-num {
+  font-family:var(--font-serif); font-size:28px; font-weight:800;
+  color:var(--orange); line-height:1; min-width:30px;
+}
+.most-read-list li a {
+  font-size:14px; font-weight:500; line-height:1.4;
+  color:var(--text-dark); transition:color 0.2s;
+}
+.most-read-list li a:hover { color:var(--orange); }
+
+/* Weather widget */
+.weather-widget {
+  background:linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  color:var(--white); border-radius:var(--radius); padding:22px; margin-bottom:22px;
+}
+.weather-widget h3 {
+  font-family:var(--font-serif); font-size:16px; margin-bottom:14px;
+  border-bottom:2px solid var(--orange); padding-bottom:8px;
+}
+.weather-main { display:flex; align-items:center; justify-content:space-between; }
+.weather-temp { font-size:48px; font-weight:300; }
+.weather-desc { font-size:14px; color:rgba(255,255,255,0.7); margin-top:8px; }
+.weather-location { font-size:13px; color:var(--gold); font-weight:600; }
+.weather-details {
+  margin-top:14px; font-size:12px; display:flex; justify-content:space-between;
+  color:rgba(255,255,255,0.5);
+}
+
+/* CTA widget */
+.cta-widget {
+  background:var(--navy); color:var(--white); border-radius:var(--radius);
+  padding:22px; margin-bottom:22px; position:relative; overflow:hidden;
+}
+.cta-widget::before {
+  content:''; position:absolute; top:-30px; right:-30px;
+  width:120px; height:120px; border-radius:50%;
+  background:rgba(212,132,42,0.15);
+}
+.cta-widget h3 {
+  font-family:var(--font-serif); color:var(--gold);
+  border-bottom-color:var(--gold); position:relative;
+}
+.cta-widget p {
+  font-size:14px; color:rgba(255,255,255,0.7); margin-bottom:14px;
+  line-height:1.5; position:relative;
+}
+.btn-primary {
+  display:inline-block; background:var(--orange); color:var(--white);
+  padding:10px 22px; border-radius:5px; font-size:13px; font-weight:600;
+  transition:all 0.2s; border:none; cursor:pointer; position:relative;
+}
+.btn-primary:hover { background:var(--orange-hover); transform:translateY(-1px); }
+
+/* ─── VIDEO SECTION ───────────────────────────────────── */
+.video-section { background:var(--navy); padding:40px 0; }
+.video-section .section-header h2 { color:var(--white); border-left-color:var(--orange); }
+.video-section .see-all { color:var(--gold); }
+.video-section .section-header { border-bottom-color:rgba(255,255,255,0.15); }
+.video-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:20px; }
+.video-card {
+  position:relative; border-radius:var(--radius); overflow:hidden;
+  cursor:pointer; background:var(--navy-light); min-height:220px;
+}
+.video-card.featured { min-height:320px; }
+.video-card .vid-ph { position:absolute; top:0; left:0; width:100%; height:100%; }
+.video-overlay {
+  position:absolute; bottom:0; left:0; right:0; z-index:1;
+  background:linear-gradient(transparent, rgba(0,0,0,0.85)); padding:20px 16px 16px;
+}
+.play-icon {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:56px; height:56px; background:rgba(212,132,42,0.9); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; z-index:1;
+  transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+}
+.video-card:hover .play-icon {
+  transform:translate(-50%,-50%) scale(1.1);
+  background:var(--orange); box-shadow:0 0 30px rgba(212,132,42,0.4);
+}
+.play-icon svg { width:22px; height:22px; fill:var(--white); margin-left:3px; }
+.video-card h3 {
+  font-family:var(--font-serif); font-size:16px; color:var(--white);
+  font-weight:600; line-height:1.3;
+}
+.video-card.featured h3 { font-size:22px; }
+.video-duration {
+  display:inline-block; background:rgba(0,0,0,0.6); color:var(--white);
+  font-size:11px; padding:2px 8px; border-radius:3px; margin-bottom:8px; font-weight:600;
+}
+
+/* ─── OPINION ─────────────────────────────────────────── */
+.opinion-section {
+  padding:36px 0; background:var(--card-bg); border-top:4px solid var(--gold);
+  transition: background var(--transition);
+}
+.opinion-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.opinion-card {
+  text-align:center; cursor:pointer; padding:16px; border-radius:var(--radius);
+  transition: all 0.3s;
+}
+.opinion-card:hover { background:var(--bg-section); transform:translateY(-3px); }
+.opinion-avatar {
+  width:80px; height:80px; border-radius:50%; margin:0 auto 14px;
+  overflow:hidden; display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-serif); font-size:28px; color:var(--white); font-weight:700;
+  transition: transform 0.3s;
+}
+.opinion-card:hover .opinion-avatar { transform:scale(1.08); }
+.opinion-card .opinion-author { font-size:13px; color:var(--orange); font-weight:600; margin-bottom:6px; }
+.opinion-card h4 {
+  font-family:var(--font-serif); font-size:16px; font-weight:600;
+  margin-bottom:6px; line-height:1.3; transition:color 0.2s;
+}
+.opinion-card:hover h4 { color:var(--orange); }
+.opinion-card p { font-size:13px; color:var(--text-mid); line-height:1.45; }
+
+/* ─── PACIFIC SECTION ─────────────────────────────────── */
+.pacific-section { padding:36px 0; background:var(--bg-section); transition: background var(--transition); }
+.pacific-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.pacific-card {
+  background:var(--card-bg); border-radius:var(--radius); overflow:hidden;
+  box-shadow:var(--shadow-sm); cursor:pointer; transition:all var(--transition);
+}
+.pacific-card:hover { box-shadow:var(--shadow-md); transform:translateY(-3px); }
+.pacific-card .card-img-wrap { height:150px; overflow:hidden; }
+.pacific-card .card-img-wrap .card-img-ph { height:100%; transition:transform 0.5s; }
+.pacific-card:hover .card-img-wrap .card-img-ph { transform:scale(1.05); }
+.pacific-card .card-body { padding:14px; }
+.pacific-card .card-body h3 { font-size:15px; margin-bottom:6px; }
+
+/* ─── CORPORATE / ABOUT ──────────────────────────────── */
+.corporate-section {
+  padding:56px 0;
+  background:linear-gradient(170deg, var(--navy) 0%, #1e2d40 50%, var(--navy-light) 100%);
+  color:var(--white);
+}
+.corporate-header { text-align:center; margin-bottom:48px; }
+.corporate-header h2 { font-family:var(--font-serif); font-size:36px; font-weight:700; margin-bottom:12px; }
+.corporate-header p {
+  font-size:17px; color:rgba(255,255,255,0.7); max-width:700px; margin:0 auto; line-height:1.6;
+}
+.gold-line { width:60px; height:3px; background:var(--orange); margin:16px auto 0; border-radius:2px; }
+
+/* Stats counter */
+.stats-bar {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+  margin-bottom:48px; text-align:center;
+}
+.stat-item { padding:20px; }
+.stat-num {
+  font-family:var(--font-serif); font-size:42px; font-weight:800;
+  color:var(--orange); line-height:1;
+}
+.stat-label { font-size:13px; color:rgba(255,255,255,0.6); margin-top:8px; text-transform:uppercase; letter-spacing:1px; }
+
+.values-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:48px; }
+.value-card {
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px; padding:28px 24px; text-align:center;
+  transition: all 0.3s;
+}
+.value-card:hover { background:rgba(255,255,255,0.1); border-color:var(--orange); transform:translateY(-3px); }
+.value-icon { font-size:36px; margin-bottom:14px; display:block; }
+.value-card h4 {
+  font-family:var(--font-serif); font-size:18px; font-weight:600;
+  margin-bottom:10px; color:var(--gold);
+}
+.value-card p { font-size:14px; color:rgba(255,255,255,0.7); line-height:1.55; }
+
+.services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.service-card {
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; padding:24px 20px; display:flex; align-items:flex-start; gap:16px;
+  transition: all 0.3s;
+}
+.service-card:hover { background:rgba(255,255,255,0.08); border-color:var(--orange); transform:translateY(-2px); }
+.service-icon {
+  width:44px; height:44px; background:var(--orange); border-radius:8px;
+  display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;
+}
+.service-card h4 { font-family:var(--font-serif); font-size:16px; font-weight:600; margin-bottom:6px; }
+.service-card p { font-size:13px; color:rgba(255,255,255,0.6); line-height:1.5; }
+
+/* ─── CONTACT SECTION ─────────────────────────────────── */
+.contact-section {
+  padding:48px 0; background:var(--bg-section); transition: background var(--transition);
+}
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+.contact-info h2 {
+  font-family:var(--font-serif); font-size:28px; font-weight:700;
+  margin-bottom:16px; color:var(--text-dark);
+}
+.contact-info p { font-size:15px; color:var(--text-mid); line-height:1.6; margin-bottom:24px; }
+.contact-detail {
+  display:flex; align-items:flex-start; gap:14px; margin-bottom:18px;
+}
+.contact-icon {
+  width:40px; height:40px; background:var(--orange); border-radius:8px;
+  display:flex; align-items:center; justify-content:center; font-size:18px;
+  color:var(--white); flex-shrink:0;
+}
+.contact-detail h4 { font-size:14px; font-weight:600; margin-bottom:2px; }
+.contact-detail p { font-size:14px; color:var(--text-mid); margin-bottom:0; }
+
+.contact-form {
+  background:var(--card-bg); border-radius:12px; padding:32px;
+  box-shadow:var(--shadow-sm);
+}
+.form-group { margin-bottom:18px; }
+.form-group label {
+  display:block; font-size:13px; font-weight:600; margin-bottom:6px;
+  color:var(--text-dark); text-transform:uppercase; letter-spacing:0.5px;
+}
+.form-input, .form-textarea {
+  width:100%; padding:12px 16px; border:1px solid var(--border);
+  border-radius:6px; font-size:14px; font-family:var(--font-sans);
+  color:var(--text-dark); background:var(--off-white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-input:focus, .form-textarea:focus {
+  outline:none; border-color:var(--orange);
+  box-shadow:0 0 0 3px rgba(212,132,42,0.15);
+}
+.form-textarea { min-height:120px; resize:vertical; }
+.form-select {
+  width:100%; padding:12px 16px; border:1px solid var(--border);
+  border-radius:6px; font-size:14px; font-family:var(--font-sans);
+  color:var(--text-dark); background:var(--off-white); cursor:pointer;
+}
+
+/* ─── NEWS DETAIL PAGE ────────────────────────────────── */
+.article-page { padding:32px 0; display:none; }
+.article-page.active { display:block; }
+.article-breadcrumb {
+  font-size:13px; color:var(--text-light); margin-bottom:20px;
+  display:flex; align-items:center; gap:8px;
+}
+.article-breadcrumb a { color:var(--orange); }
+.article-header { margin-bottom:28px; }
+.article-header h1 {
+  font-family:var(--font-serif); font-size:38px; font-weight:700;
+  line-height:1.2; margin-bottom:14px; color:var(--text-dark);
+}
+.article-header .article-summary {
+  font-size:18px; color:var(--text-mid); line-height:1.6; margin-bottom:16px;
+}
+.article-author-bar {
+  display:flex; align-items:center; gap:14px;
+  padding:14px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+}
+.author-avatar {
+  width:44px; height:44px; border-radius:50%; background:var(--navy-light);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-serif); font-size:16px; color:var(--white); font-weight:700;
+}
+.author-info .author-name { font-weight:600; font-size:14px; }
+.author-info .article-date { font-size:13px; color:var(--text-light); }
+.article-share {
+  margin-left:auto; display:flex; gap:8px;
+}
+.share-btn {
+  width:36px; height:36px; border-radius:50%; border:1px solid var(--border);
+  background:var(--card-bg); display:flex; align-items:center; justify-content:center;
+  font-size:14px; cursor:pointer; transition:all 0.2s; color:var(--text-mid);
+}
+.share-btn:hover { background:var(--orange); color:var(--white); border-color:var(--orange); }
+
+.article-hero-img {
+  width:100%; height:400px; border-radius:var(--radius); overflow:hidden;
+  margin-bottom:28px;
+}
+.article-content {
+  font-size:17px; line-height:1.8; color:var(--text-dark);
+  max-width:720px;
+}
+.article-content p { margin-bottom:20px; }
+.article-content blockquote {
+  border-left:4px solid var(--orange); padding:16px 24px; margin:24px 0;
+  background:var(--bg-section); border-radius:0 6px 6px 0;
+  font-style:italic; color:var(--text-mid); font-size:18px;
+}
+.article-tags { display:flex; gap:8px; flex-wrap:wrap; margin-top:32px; padding-top:20px; border-top:1px solid var(--border); }
+.article-tag {
+  padding:4px 14px; border-radius:20px; font-size:12px; font-weight:500;
+  background:var(--bg-section); color:var(--text-mid); transition:all 0.2s;
+}
+.article-tag:hover { background:var(--orange); color:var(--white); }
+
+/* Related articles */
+.related-section { margin-top:48px; padding-top:32px; border-top:1px solid var(--border); }
+
+/* ─── FOOTER ──────────────────────────────────────────── */
+.site-footer { background:var(--navy); color:rgba(255,255,255,0.7); padding:48px 0 0; }
+.footer-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:40px; padding-bottom:36px; border-bottom:1px solid rgba(255,255,255,0.1); }
+.footer-brand h3 { font-family:var(--font-serif); font-size:22px; color:var(--white); margin-bottom:12px; }
+.footer-brand p { font-size:14px; line-height:1.6; margin-bottom:16px; }
+.footer-social { display:flex; gap:10px; }
+.footer-social a {
+  width:36px; height:36px; background:rgba(255,255,255,0.1); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-size:15px;
+  transition: all 0.3s;
+}
+.footer-social a:hover { background:var(--orange); transform:translateY(-2px); }
+.footer-col h4 {
+  font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px;
+  color:var(--gold); margin-bottom:16px;
+}
+.footer-col ul { list-style:none; }
+.footer-col li { margin-bottom:10px; }
+.footer-col a { font-size:14px; transition:color 0.2s; }
+.footer-col a:hover { color:var(--orange); }
+.footer-bottom {
+  padding:20px 0; text-align:center; font-size:12px; color:rgba(255,255,255,0.4);
+}
+.footer-bottom a { color:var(--orange); }
+
+/* ─── BACK TO TOP ─────────────────────────────────────── */
+.back-to-top {
+  position:fixed; bottom:80px; right:24px; width:44px; height:44px;
+  background:var(--orange); border:none; border-radius:50%; color:var(--white);
+  font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  opacity:0; transform:translateY(10px); transition:all 0.3s; z-index:900;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+.back-to-top.visible { opacity:1; transform:translateY(0); }
+.back-to-top:hover { background:var(--orange-hover); transform:translateY(-2px); }
+
+/* ─── MOBILE BOTTOM NAV ──────────────────────────────── */
+.bottom-nav {
+  display:none; position:fixed; bottom:0; left:0; right:0;
+  background:var(--navy); border-top:1px solid rgba(255,255,255,0.1);
+  z-index:998; padding:6px 0 env(safe-area-inset-bottom, 6px);
+}
+.bottom-nav-items {
+  display:flex; justify-content:space-around; align-items:center;
+}
+.bottom-nav-item {
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding:6px 12px; color:rgba(255,255,255,0.5); font-size:10px;
+  cursor:pointer; transition:color 0.2s; background:none; border:none;
+  font-family:var(--font-sans);
+}
+.bottom-nav-item svg { width:20px; height:20px; }
+.bottom-nav-item.active, .bottom-nav-item:hover { color:var(--orange); }
+
+/* ─── SPA PAGE VIEWS ──────────────────────────────────── */
+.page-view { display:none; }
+.page-view.active { display:block; }
+
+/* ─── SVG ILLUSTRATION BACKGROUNDS ────────────────────── */
+.img-ph-1 { background:linear-gradient(135deg, #0d4a5a 0%, #1a7a6a 40%, #2aaa8a 100%); position:relative; }
+.img-ph-2 { background:linear-gradient(135deg, #1a3a5e 0%, #2a5a7e 40%, #3a7a9e 100%); position:relative; }
+.img-ph-3 { background:linear-gradient(135deg, #1e4d2e 0%, #2e6d3e 40%, #3e8d4e 100%); position:relative; }
+.img-ph-4 { background:linear-gradient(135deg, #3a2a1e 0%, #5a4a3e 40%, #7a6a5e 100%); position:relative; }
+.img-ph-5 { background:linear-gradient(135deg, #1a2a5e 0%, #2a4a7e 40%, #3a6a9e 100%); position:relative; }
+.img-ph-6 { background:linear-gradient(135deg, #2e1a4a 0%, #4e3a6a 40%, #6e5a8a 100%); position:relative; }
+.img-ph-7 { background:linear-gradient(135deg, #5a2a1a 0%, #7a4a3a 40%, #9a6a5a 100%); position:relative; }
+.img-ph-8 { background:linear-gradient(135deg, #1a5a4a 0%, #2a7a6a 40%, #3a9a8a 100%); position:relative; }
+.img-ph-9 { background:linear-gradient(135deg, #2a2a5e 0%, #4a4a7e 40%, #6a6a9e 100%); position:relative; }
+.img-ph-10{ background:linear-gradient(135deg, #4a1a3a 0%, #6a3a5a 40%, #8a5a7a 100%); position:relative; }
+
+/* SVG scene overlays on image placeholders */
+.svg-scene {
+  position:absolute; bottom:0; left:0; width:100%; opacity:0.25;
+}
+
+/* ─── RESPONSIVE ──────────────────────────────────────── */
+@media (max-width:1024px) {
+  .hero-grid { grid-template-columns:1fr; }
+  .hero-sidebar { flex-direction:row; }
+  .hero-side-card { min-height:200px; }
+  .two-col-grid { grid-template-columns:1fr; }
+  .video-grid { grid-template-columns:1fr 1fr; }
+  .video-card.featured { grid-column:1/-1; }
+  .footer-grid { grid-template-columns:1fr 1fr; gap:30px; }
+  .stats-bar { grid-template-columns:repeat(2,1fr); }
+  .contact-grid { grid-template-columns:1fr; }
+}
+@media (max-width:768px) {
+  .top-bar .top-bar-left span:nth-child(3) { display:none; }
+  .header-btn.desktop-only { display:none; }
+  .hamburger { display:flex; }
+  .main-nav { display:none; }
+  .bottom-nav { display:block; }
+  body { padding-bottom:64px; }
+
+  .hero-main { min-height:300px; }
+  .hero-main h2 { font-size:24px; }
+  .hero-sidebar { flex-direction:column; }
+  .news-grid-3 { grid-template-columns:1fr; }
+  .opinion-grid { grid-template-columns:1fr 1fr; }
+  .values-grid { grid-template-columns:1fr; }
+  .services-grid { grid-template-columns:1fr; }
+  .pacific-grid { grid-template-columns:1fr 1fr; }
+  .video-grid { grid-template-columns:1fr; }
+  .news-card-h { grid-template-columns:130px 1fr; }
+  .logo-text h1 { font-size:17px; }
+  .logo-text .tagline { font-size:9px; letter-spacing:1.5px; }
+  .corporate-header h2 { font-size:28px; }
+  .footer-grid { grid-template-columns:1fr; }
+  .article-header h1 { font-size:28px; }
+  .article-hero-img { height:240px; }
+  .stats-bar { grid-template-columns:1fr 1fr; gap:16px; }
+  .stat-num { font-size:32px; }
+  .filter-tabs { overflow-x:auto; flex-wrap:nowrap; padding-bottom:4px; }
+}
+@media (max-width:480px) {
+  .top-bar { display:none; }
+  .hero-main { min-height:260px; }
+  .pacific-grid { grid-template-columns:1fr; }
+  .opinion-grid { grid-template-columns:1fr; }
+  .logo-mark { width:40px; height:40px; font-size:16px; }
+  .logo-group { gap:10px; }
+  .article-header h1 { font-size:24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ SEARCH MODAL ═══ -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search VMB News, Stories, Topics...">
+      <button class="search-close" onclick="toggleSearch()">ESC</button>
+    </div>
+    <div class="search-suggestions">
+      <h4>Trending Topics</h4>
+      <a href="#">Climate Resilience Act — Parliament passes landmark legislation</a>
+      <a href="#">Kava exports surpass copra for first time</a>
+      <a href="#">UNESCO nomination for Tanna kastom ceremonies</a>
+      <a href="#">Port Vila airport expansion financing</a>
+      <a href="#">Pacific Islands Forum maritime security</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MOBILE NAV ═══ -->
+<div class="mobile-nav-overlay" id="mobileOverlay" onclick="toggleMobileNav()"></div>
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="toggleMobileNav()">&times;</button>
+  <a href="#" class="active" onclick="navigateTo('home')">Home</a>
+  <a href="#" onclick="navigateTo('home')">News</a>
+  <a href="#" onclick="navigateTo('home')">Politics</a>
+  <a href="#" onclick="navigateTo('home')">Business</a>
+  <a href="#" onclick="navigateTo('home')">Culture</a>
+  <a href="#" onclick="navigateTo('home')">Pacific</a>
+  <a href="#" onclick="navigateTo('home')">Environment</a>
+  <a href="#" onclick="navigateTo('home')">Sport</a>
+  <a href="#" onclick="navigateTo('home')">VMB TV</a>
+  <a href="#" onclick="navigateTo('about')">About VMB</a>
+  <a href="#" onclick="navigateTo('services')">Services</a>
+  <a href="#" onclick="navigateTo('contact')">Contact</a>
+</div>
+
+<!-- ═══ TOP BAR ═══ -->
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-left">
+      <span><span class="live-dot"></span> VMB Live</span>
+      <span>Port Vila, Vanuatu</span>
+      <span id="currentDate"></span>
+    </div>
+    <div class="top-bar-right">
+      <div class="lang-switch">
+        <button class="lang-btn" onclick="setLang('bi')">Bislama</button>
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      </div>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode" id="themeBtn">&#9790;</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <div class="header-main">
+      <div class="logo-group" onclick="navigateTo('home')">
+        <div class="logo-mark">VMB</div>
+        <div class="logo-text">
+          <h1>Vanuatu Media Bureau</h1>
+          <div class="tagline">The Voice of a Nation</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="header-btn desktop-only" onclick="toggleSearch()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Search
+        </button>
+        <button class="header-btn desktop-only" onclick="navigateTo('contact')">Contact</button>
+        <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileNav()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <div class="container">
+      <div class="nav-scroll">
+        <a class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</a>
+        <a class="nav-link" onclick="navigateTo('home')">News</a>
+        <a class="nav-link" onclick="navigateTo('home')">Politics</a>
+        <a class="nav-link" onclick="navigateTo('home')">Business</a>
+        <a class="nav-link" onclick="navigateTo('home')">Culture</a>
+        <a class="nav-link" onclick="navigateTo('home')">Pacific</a>
+        <a class="nav-link" onclick="navigateTo('home')">Environment</a>
+        <a class="nav-link" onclick="navigateTo('home')">Sport</a>
+        <a class="nav-link" onclick="navigateTo('home')">VMB TV</a>
+        <a class="nav-link" onclick="navigateTo('home')">Documentary</a>
+        <a class="nav-link" data-page="about" onclick="navigateTo('about')">About VMB</a>
+        <a class="nav-link" data-page="services" onclick="navigateTo('services')">Services</a>
+        <a class="nav-link" data-page="contact" onclick="navigateTo('contact')">Contact</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: HOME
+     ═══════════════════════════════════════════════════════ -->
+<div class="page-view active" id="page-home">
+
+<!-- Ticker -->
+<div class="ticker-bar">
+  <div class="container">
+    <span class="ticker-label">Breaking</span>
+    <div class="ticker-content">
+      <span class="ticker-text">Government announces VT 2.4 billion infrastructure package for Tanna and Malekula road upgrades &mdash; Parliament session resumes Monday with climate resilience bill &mdash; Vanuatu selected to host 2027 Pacific Mini Games &mdash; Kava export revenue surpasses copra for first time</span>
+    </div>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-main" onclick="navigateTo('article')">
+        <div class="img-ph-1" style="position:absolute;top:0;left:0;width:100%;height:100%;">
+          <svg class="svg-scene" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,200 L0,140 Q100,100 200,130 T400,110 T600,140 T800,120 L800,200Z" fill="rgba(255,255,255,0.08)"/>
+            <path d="M0,200 L0,160 Q150,130 300,155 T600,145 T800,160 L800,200Z" fill="rgba(255,255,255,0.05)"/>
+            <circle cx="650" cy="50" r="30" fill="rgba(255,255,255,0.06)"/>
+            <path d="M300,180 L310,120 L320,180Z" fill="rgba(255,255,255,0.07)"/>
+            <path d="M310,180 L325,90 L340,180Z" fill="rgba(255,255,255,0.05)"/>
+            <path d="M500,175 C500,140 510,110 520,110 C530,110 530,125 540,125 C550,125 550,100 560,100 C580,100 570,175 570,175Z" fill="rgba(255,255,255,0.06)"/>
+          </svg>
+        </div>
+        <div class="hero-overlay">
+          <span class="category-tag">National</span>
+          <h2>Vanuatu Parliament Passes Landmark Climate Resilience and Coastal Protection Act</h2>
+          <p>The new legislation establishes a dedicated national fund for climate adaptation, prioritising vulnerable coastal communities across the archipelago with an initial VT 800 million allocation.</p>
+          <div class="hero-meta">By Patrick Kalo &bull; 2 April 2026 &bull; 6 min read</div>
+        </div>
+      </div>
+      <div class="hero-sidebar">
+        <div class="hero-side-card" onclick="navigateTo('article')">
+          <div class="img-ph-2" style="position:absolute;top:0;left:0;width:100%;height:100%;"></div>
+          <div class="side-overlay">
+            <span class="category-tag-text">Economy</span>
+            <h3>Port Vila International Airport Expansion Secures $120M in Regional Financing</h3>
+            <div class="hero-meta">1 hour ago</div>
+          </div>
+        </div>
+        <div class="hero-side-card" onclick="navigateTo('article')">
+          <div class="img-ph-3" style="position:absolute;top:0;left:0;width:100%;height:100%;"></div>
+          <div class="side-overlay">
+            <span class="category-tag-text">Culture</span>
+            <h3>Tanna's Ancient Kastom Ceremonies Receive UNESCO Intangible Heritage Nomination</h3>
+            <div class="hero-meta">3 hours ago</div>
+          </div>
+        </div>
+        <div class="hero-side-card" onclick="navigateTo('article')">
+          <div class="img-ph-4" style="position:absolute;top:0;left:0;width:100%;height:100%;"></div>
+          <div class="side-overlay">
+            <span class="category-tag-text">Pacific</span>
+            <h3>Pacific Islands Forum Meets in Suva to Strengthen Regional Maritime Security</h3>
+            <div class="hero-meta">5 hours ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Latest News with Filters -->
+<section class="news-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Latest News</h2>
+      <a href="#" class="see-all">See all stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="filter-tabs reveal">
+      <button class="filter-tab active" onclick="filterNews('all',this)">All</button>
+      <button class="filter-tab" onclick="filterNews('politics',this)">Politics</button>
+      <button class="filter-tab" onclick="filterNews('health',this)">Health</button>
+      <button class="filter-tab" onclick="filterNews('environment',this)">Environment</button>
+      <button class="filter-tab" onclick="filterNews('business',this)">Business</button>
+      <button class="filter-tab" onclick="filterNews('culture',this)">Culture</button>
+    </div>
+    <div class="news-grid-3" id="newsGrid">
+      <div class="news-card reveal reveal-delay-1" data-category="politics" onclick="navigateTo('article')">
+        <div class="card-img-wrap"><div class="card-img-ph img-ph-5"></div></div>
+        <div class="card-body">
+          <span class="category-tag-text">Politics</span>
+          <h3>Opposition Calls for Transparency in Government's New Mining Legislation</h3>
+          <p>Members of the opposition have raised concerns over the speed at which the new minerals extraction bill is being pushed through committee review.</p>
+          <div class="card-meta"><span class="author">Sam Toa</span><span>45 min ago</span></div>
+        </div>
+      </div>
+      <div class="news-card reveal reveal-delay-2" data-category="health" onclick="navigateTo('article')">
+        <div class="card-img-wrap"><div class="card-img-ph img-ph-6"></div></div>
+        <div class="card-body">
+          <span class="category-tag-text">Health</span>
+          <h3>WHO Partners with Vanuatu to Expand Rural Healthcare Clinics in Northern Provinces</h3>
+          <p>A new memorandum of understanding will see 14 primary health centres upgraded across Sanma and Penama provinces by 2028.</p>
+          <div class="card-meta"><span class="author">Marie Nial</span><span>1 hour ago</span></div>
+        </div>
+      </div>
+      <div class="news-card reveal reveal-delay-3" data-category="environment" onclick="navigateTo('article')">
+        <div class="card-img-wrap"><div class="card-img-ph img-ph-7"></div></div>
+        <div class="card-body">
+          <span class="category-tag-text">Environment</span>
+          <h3>Efat&eacute; Coral Reef Restoration Project Reports 40% Recovery in Two Years</h3>
+          <p>Marine scientists have recorded significant regrowth along the southern coast following community-led replanting and fishing zone protections.</p>
+          <div class="card-meta"><span class="author">Leina Masing</span><span>2 hours ago</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Two Column: In Focus + Sidebar -->
+<section class="two-col-section">
+  <div class="container">
+    <div class="two-col-grid">
+      <div>
+        <div class="section-header reveal">
+          <h2>In Focus</h2>
+          <a href="#" class="see-all">More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div class="news-card-h reveal" onclick="navigateTo('article')">
+            <div class="card-img-wrap"><div class="card-img-ph img-ph-8"></div></div>
+            <div class="card-body">
+              <span class="category-tag-text">Education</span>
+              <h3>Vanuatu National University Launches Pacific's First Digital Journalism Degree</h3>
+              <p>The programme aims to train the next generation of Pacific storytellers.</p>
+              <div class="card-meta"><span>1 April 2026</span></div>
+            </div>
+          </div>
+          <div class="news-card-h reveal" onclick="navigateTo('article')">
+            <div class="card-img-wrap"><div class="card-img-ph img-ph-9"></div></div>
+            <div class="card-body">
+              <span class="category-tag-text">Business</span>
+              <h3>Kava Export Revenue Surpasses Copra for First Time in National Trade Data</h3>
+              <p>Processed kava exports now account for 23% of Vanuatu's non-tourism foreign exchange.</p>
+              <div class="card-meta"><span>31 March 2026</span></div>
+            </div>
+          </div>
+          <div class="news-card-h reveal" onclick="navigateTo('article')">
+            <div class="card-img-wrap"><div class="card-img-ph img-ph-10"></div></div>
+            <div class="card-body">
+              <span class="category-tag-text">Sport</span>
+              <h3>Ni-Vanuatu Football Squad Qualifies for OFC Nations Cup Quarter-Finals</h3>
+              <p>A historic 2-1 victory over Fiji in Luganville sends the national team into the knockout stage.</p>
+              <div class="card-meta"><span>30 March 2026</span></div>
+            </div>
+          </div>
+          <div class="news-card-h reveal" onclick="navigateTo('article')">
+            <div class="card-img-wrap"><div class="card-img-ph img-ph-3"></div></div>
+            <div class="card-body">
+              <span class="category-tag-text">Technology</span>
+              <h3>Submarine Cable Upgrade Promises 10x Faster Internet Across Rural Islands</h3>
+              <p>The new fibre route connecting Espiritu Santo and Tanna will be operational by Q4 2026.</p>
+              <div class="card-meta"><span>29 March 2026</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="sidebar-widget reveal">
+          <h3>Most Read</h3>
+          <ol class="most-read-list">
+            <li><span class="most-read-num">1</span><a href="#">Climate Resilience Act passes with bipartisan support in historic vote</a></li>
+            <li><span class="most-read-num">2</span><a href="#">Tanna kastom ceremonies nominated for UNESCO heritage listing</a></li>
+            <li><span class="most-read-num">3</span><a href="#">Kava overtakes copra as top agricultural export earner</a></li>
+            <li><span class="most-read-num">4</span><a href="#">Port Vila airport expansion financing confirmed</a></li>
+            <li><span class="most-read-num">5</span><a href="#">Football squad makes OFC quarter-finals for first time in decade</a></li>
+          </ol>
+        </div>
+        <div class="weather-widget reveal">
+          <h3>Weather &mdash; Port Vila</h3>
+          <div class="weather-location">Efat&eacute;, Vanuatu</div>
+          <div class="weather-main">
+            <div><div class="weather-temp">29&deg;</div><div class="weather-desc">Partly Cloudy</div></div>
+            <div style="font-size:48px;">&#9925;</div>
+          </div>
+          <div class="weather-details"><span>Humidity: 78%</span><span>Wind: 12 km/h SE</span></div>
+        </div>
+        <div class="cta-widget reveal">
+          <h3 style="font-family:var(--font-serif);font-size:18px;font-weight:700;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--gold);">VMB Services</h3>
+          <p>Professional media production, live event coverage, and strategic communications for your institution.</p>
+          <button class="btn-primary" onclick="navigateTo('services')">Learn More &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VMB TV / Video -->
+<section class="video-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>VMB Television</h2>
+      <a href="#" class="see-all">All programmes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="video-grid">
+      <div class="video-card featured reveal">
+        <div class="vid-ph img-ph-1">
+          <svg class="svg-scene" viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,120 L0,80 Q80,60 160,75 T320,65 T480,80 T600,70 L600,120Z" fill="rgba(255,255,255,0.06)"/>
+          </svg>
+        </div>
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></div>
+        <div class="video-overlay">
+          <span class="video-duration">24:30</span>
+          <h3>VMB Nightly News &mdash; Full Broadcast, 1 April 2026</h3>
+        </div>
+      </div>
+      <div class="video-card reveal reveal-delay-1">
+        <div class="vid-ph img-ph-5"></div>
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></div>
+        <div class="video-overlay">
+          <span class="video-duration">12:45</span>
+          <h3>Inside Vanuatu: The Coral Guardians of Efat&eacute;</h3>
+        </div>
+      </div>
+      <div class="video-card reveal reveal-delay-2">
+        <div class="vid-ph img-ph-8"></div>
+        <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></div>
+        <div class="video-overlay">
+          <span class="video-duration">8:20</span>
+          <h3>Pacific Business Report: Kava Industry Transformation</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Opinion -->
+<section class="opinion-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Opinion &amp; Analysis</h2>
+      <a href="#" class="see-all">All columnists <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="opinion-grid">
+      <div class="opinion-card reveal reveal-delay-1">
+        <div class="opinion-avatar" style="background:#2a5a6a;">JM</div>
+        <div class="opinion-author">John Mala</div>
+        <h4>Why Vanuatu's Climate Voice Must Lead, Not Follow, in Global Negotiations</h4>
+        <p>Our vulnerability is our moral authority on the world stage.</p>
+      </div>
+      <div class="opinion-card reveal reveal-delay-2">
+        <div class="opinion-avatar" style="background:#4a3a2e;">RN</div>
+        <div class="opinion-author">Ruth Narai</div>
+        <h4>The Case for Investing in Pacific-Born Journalism</h4>
+        <p>Relying on external outlets creates a narrative gap only local institutions can fill.</p>
+      </div>
+      <div class="opinion-card reveal reveal-delay-3">
+        <div class="opinion-avatar" style="background:#3a4a5e;">TW</div>
+        <div class="opinion-author">Thomas Wari</div>
+        <h4>Digital Connectivity as the New Road for Rural Vanuatu</h4>
+        <p>A connected outer island is an empowered outer island.</p>
+      </div>
+      <div class="opinion-card reveal reveal-delay-4">
+        <div class="opinion-avatar" style="background:#5a2a3a;">LK</div>
+        <div class="opinion-author">Lina Kaltamat</div>
+        <h4>Kastom and Modernity Can Coexist</h4>
+        <p>Preserving heritage means giving communities agency over change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pacific -->
+<section class="pacific-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Across the Pacific</h2>
+      <a href="#" class="see-all">Pacific coverage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="pacific-grid">
+      <div class="pacific-card reveal reveal-delay-1" onclick="navigateTo('article')">
+        <div class="card-img-wrap"><div class="card-img-ph img-ph-2"></div></div>
+        <div class="card-body"><span class="category-tag-text">Fiji</span><h3>Suva Hosts Emergency Pacific Forum Session on Maritime Boundaries</h3></div>
+      </div>
+      <div class="pacific-card reveal reveal-delay-2" onclick="navigateTo('article')">
+        <div class="card-img-wrap"><div class="card-img-ph img-ph-6"></div></div>
+        <div class="card-body"><span class="category-tag-text">Solomon Islands</span><h3>Honiara Launches National Digital Identity Programme</h3></div>
+      </div>
+      <div class="pacific-card reveal reveal-delay-3" onclick="navigateTo('article')">
+        <div class="card-img-wrap"><div class="card-img-ph img-ph-4"></div></div>
+        <div class="card-body"><span class="category-tag-text">Tonga</span><h3>Post-Eruption Recovery Reaches 80% of Pre-Disaster Levels</h3></div>
+      </div>
+      <div class="pacific-card reveal reveal-delay-4" onclick="navigateTo('article')">
+        <div class="card-img-wrap"><div class="card-img-ph img-ph-9"></div></div>
+        <div class="card-body"><span class="category-tag-text">New Caledonia</span><h3>Noum&eacute;a Nickel Transition Seeks Pacific Labour Cooperation</h3></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- end page-home -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: ARTICLE DETAIL
+     ═══════════════════════════════════════════════════════ -->
+<div class="page-view" id="page-article">
+  <div class="article-page active">
+    <div class="container">
+      <div class="article-breadcrumb">
+        <a href="#" onclick="navigateTo('home')">Home</a> &rsaquo; <a href="#">National</a> &rsaquo; <span>Climate Resilience Act</span>
+      </div>
+      <div class="two-col-grid">
+        <div>
+          <div class="article-header">
+            <span class="category-tag">National</span>
+            <h1>Vanuatu Parliament Passes Landmark Climate Resilience and Coastal Protection Act</h1>
+            <p class="article-summary">The new legislation establishes a dedicated national fund for climate adaptation, prioritising vulnerable coastal communities across the archipelago with an initial VT 800 million allocation.</p>
+            <div class="article-author-bar">
+              <div class="author-avatar">PK</div>
+              <div class="author-info">
+                <div class="author-name">Patrick Kalo</div>
+                <div class="article-date">2 April 2026 &bull; 6 min read</div>
+              </div>
+              <div class="article-share">
+                <button class="share-btn" title="Share on Facebook">f</button>
+                <button class="share-btn" title="Share on X">X</button>
+                <button class="share-btn" title="Copy link">&#128279;</button>
+              </div>
+            </div>
+          </div>
+          <div class="article-hero-img">
+            <div class="img-ph-1" style="width:100%;height:100%;border-radius:6px;">
+              <svg class="svg-scene" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,200 L0,140 Q100,100 200,130 T400,110 T600,140 T800,120 L800,200Z" fill="rgba(255,255,255,0.08)"/>
+                <path d="M0,200 L0,160 Q150,130 300,155 T600,145 T800,160 L800,200Z" fill="rgba(255,255,255,0.05)"/>
+              </svg>
+            </div>
+          </div>
+          <div class="article-content">
+            <p>In a landmark session that drew observers from across the Pacific region, Vanuatu's Parliament voted 38 to 14 in favour of the Climate Resilience and Coastal Protection Act &mdash; the most ambitious piece of environmental legislation in the nation's history.</p>
+            <p>The bill, which had been in development for over two years following extensive community consultations across all six provinces, creates a legally mandated Climate Adaptation Fund with an initial capitalisation of VT 800 million (approximately US$6.8 million). The fund will be administered through a newly established Climate Resilience Authority, reporting directly to the Office of the Prime Minister.</p>
+            <blockquote>"This is not merely an environmental law. It is a survival strategy for our people, our land, and our children. Vanuatu has decided that we will not wait for the world to act &mdash; we will lead."<br><strong>&mdash; Prime Minister's statement to Parliament</strong></blockquote>
+            <p>The legislation targets three primary areas: coastal erosion protection for at-risk villages, sustainable water management for drought-prone northern islands, and the creation of climate-resilient agricultural zones designed to secure food sovereignty in the face of changing weather patterns.</p>
+            <p>International observers from the United Nations Development Programme (UNDP) and the Pacific Islands Forum Secretariat praised the bill as a model for small island developing states. Dr. Maria Chen, UNDP Pacific Regional Director, called it "the most comprehensive domestic climate legislation to emerge from the Pacific this decade."</p>
+            <p>Critical to the bill's passage was its bipartisan support, with several opposition members crossing the floor to vote in favour after amendments were made to increase transparency requirements for fund disbursement. The reporting mechanisms now require quarterly public audits and community-level spending reviews.</p>
+            <p>Implementation is expected to begin within 90 days, with the first tranche of funding directed toward emergency seawall construction in vulnerable communities on Tanna, Erromango, and the Shepherd Islands group, where rising sea levels have already displaced several coastal settlements.</p>
+          </div>
+          <div class="article-tags">
+            <a class="article-tag" href="#">Climate</a>
+            <a class="article-tag" href="#">Parliament</a>
+            <a class="article-tag" href="#">Legislation</a>
+            <a class="article-tag" href="#">Pacific</a>
+            <a class="article-tag" href="#">Coastal Protection</a>
+          </div>
+          <div class="related-section">
+            <div class="section-header"><h2>Related Stories</h2></div>
+            <div class="news-grid-3" style="grid-template-columns:repeat(2,1fr);">
+              <div class="news-card" onclick="navigateTo('article')">
+                <div class="card-img-wrap"><div class="card-img-ph img-ph-8"></div></div>
+                <div class="card-body">
+                  <span class="category-tag-text">Environment</span>
+                  <h3>Efat&eacute; Coral Reef Restoration Reports 40% Recovery</h3>
+                  <div class="card-meta"><span>2 hours ago</span></div>
+                </div>
+              </div>
+              <div class="news-card" onclick="navigateTo('article')">
+                <div class="card-img-wrap"><div class="card-img-ph img-ph-4"></div></div>
+                <div class="card-body">
+                  <span class="category-tag-text">Pacific</span>
+                  <h3>Pacific Islands Forum Strengthens Regional Maritime Security Pact</h3>
+                  <div class="card-meta"><span>5 hours ago</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="sidebar-widget">
+            <h3>Most Read</h3>
+            <ol class="most-read-list">
+              <li><span class="most-read-num">1</span><a href="#">Tanna kastom ceremonies nominated for UNESCO heritage listing</a></li>
+              <li><span class="most-read-num">2</span><a href="#">Kava overtakes copra as top agricultural export</a></li>
+              <li><span class="most-read-num">3</span><a href="#">Port Vila airport expansion financing confirmed</a></li>
+            </ol>
+          </div>
+          <div class="cta-widget">
+            <h3 style="font-family:var(--font-serif);font-size:18px;font-weight:700;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--gold);">Subscribe to VMB</h3>
+            <p>Get Vanuatu's most important stories delivered to your inbox every morning.</p>
+            <button class="btn-primary">Subscribe Free &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: ABOUT
+     ═══════════════════════════════════════════════════════ -->
+<div class="page-view" id="page-about">
+  <section class="corporate-section">
+    <div class="container">
+      <div class="corporate-header reveal">
+        <h2>About Vanuatu Media Bureau</h2>
+        <p>A professional media and communications organisation established in Port Vila, with the ambition of becoming a trusted and influential voice in the national and regional media landscape.</p>
+        <div class="gold-line"></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-bar reveal">
+        <div class="stat-item">
+          <div class="stat-num" data-target="6">0</div>
+          <div class="stat-label">Media Hubs</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="12">0</div>
+          <div class="stat-label">Team Members</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="3">0</div>
+          <div class="stat-label">Platforms</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="83">0</div>
+          <div class="stat-label">Islands Reached</div>
+        </div>
+      </div>
+
+      <!-- Vision & Mission -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:48px;" class="reveal">
+        <div class="value-card" style="text-align:left;">
+          <h4 style="font-size:22px;margin-bottom:14px;">Our Vision</h4>
+          <p style="font-size:15px;line-height:1.7;">To become a leading and trusted media institution in Vanuatu and the Pacific region, recognised for excellence in journalism, innovation in multimedia production, and meaningful contribution to national development.</p>
+        </div>
+        <div class="value-card" style="text-align:left;">
+          <h4 style="font-size:22px;margin-bottom:14px;">Our Mission</h4>
+          <p style="font-size:15px;line-height:1.7;">To provide reliable, accurate, and timely information while delivering professional media and production services that inform, engage, and empower communities across Vanuatu.</p>
+        </div>
+      </div>
+
+      <!-- Values -->
+      <div class="section-header reveal" style="border-bottom-color:rgba(255,255,255,0.15);margin-bottom:24px;">
+        <h2 style="color:var(--white);border-left-color:var(--gold);">Our Core Values</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal reveal-delay-1"><span class="value-icon">&#9878;</span><h4>Integrity</h4><p>We uphold truth, fairness, and ethical standards in all editorial and production work.</p></div>
+        <div class="value-card reveal reveal-delay-2"><span class="value-icon">&#9733;</span><h4>Professional Excellence</h4><p>Committed to excellence in service delivery, production quality, and institutional conduct.</p></div>
+        <div class="value-card reveal reveal-delay-3"><span class="value-icon">&#127759;</span><h4>Public Responsibility</h4><p>Recognising media's role in supporting informed citizenship, awareness, and national discourse.</p></div>
+        <div class="value-card reveal reveal-delay-1"><span class="value-icon">&#128161;</span><h4>Innovation</h4><p>Embracing modern media tools, digital formats, and evolving technologies to remain effective.</p></div>
+        <div class="value-card reveal reveal-delay-2"><span class="value-icon">&#127922;</span><h4>Cultural Respect</h4><p>Valuing the identity, diversity, and traditions of the people of Vanuatu.</p></div>
+        <div class="value-card reveal reveal-delay-3"><span class="value-icon">&#127937;</span><h4>National Contribution</h4><p>Contributing positively to progress by informing, connecting, and representing communities.</p></div>
+      </div>
+
+      <!-- Leadership -->
+      <div class="section-header reveal" style="border-bottom-color:rgba(255,255,255,0.15);margin-bottom:24px;margin-top:48px;">
+        <h2 style="color:var(--white);border-left-color:var(--gold);">Leadership</h2>
+      </div>
+      <div class="opinion-grid reveal" style="grid-template-columns:repeat(4,1fr);">
+        <div class="opinion-card" style="color:var(--white);">
+          <div class="opinion-avatar" style="background:var(--orange);">SF</div>
+          <div class="opinion-author">CEO</div>
+          <h4 style="color:var(--white);">Sam Firi</h4>
+          <p style="color:rgba(255,255,255,0.6);">Chief Executive Officer</p>
+        </div>
+        <div class="opinion-card" style="color:var(--white);">
+          <div class="opinion-avatar" style="background:#2a5a6a;">SL</div>
+          <div class="opinion-author">Operations</div>
+          <h4 style="color:var(--white);">Steven Lilo</h4>
+          <p style="color:rgba(255,255,255,0.6);">Production / Operations Manager</p>
+        </div>
+        <div class="opinion-card" style="color:var(--white);">
+          <div class="opinion-avatar" style="background:#4a3a5e;">PK</div>
+          <div class="opinion-author">Content</div>
+          <h4 style="color:var(--white);">Patrick Kalo</h4>
+          <p style="color:rgba(255,255,255,0.6);">Content Manager</p>
+        </div>
+        <div class="opinion-card" style="color:var(--white);">
+          <div class="opinion-avatar" style="background:#3a5a4e;">JF</div>
+          <div class="opinion-author">Finance</div>
+          <h4 style="color:var(--white);">Jennifer Firi</h4>
+          <p style="color:rgba(255,255,255,0.6);">Accountant</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: SERVICES
+     ═══════════════════════════════════════════════════════ -->
+<div class="page-view" id="page-services">
+  <section class="corporate-section">
+    <div class="container">
+      <div class="corporate-header reveal">
+        <h2>Our Services</h2>
+        <p>Vanuatu Media Bureau offers a comprehensive range of media and production services tailored to the needs of public institutions, corporations, organisations, and communities.</p>
+        <div class="gold-line"></div>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal reveal-delay-1"><div class="service-icon">&#128240;</div><div><h4>Newspaper Publishing</h4><p>Credible, timely, and relevant print news content for local audiences across Vanuatu.</p></div></div>
+        <div class="service-card reveal reveal-delay-2"><div class="service-icon">&#128250;</div><div><h4>Television Broadcasting</h4><p>Production and presentation of television news and current affairs with accuracy and clarity.</p></div></div>
+        <div class="service-card reveal reveal-delay-3"><div class="service-icon">&#127916;</div><div><h4>Documentary Production</h4><p>Feature content highlighting culture, development, community life, and stories of national significance.</p></div></div>
+        <div class="service-card reveal reveal-delay-1"><div class="service-icon">&#128225;</div><div><h4>Live Streaming Services</h4><p>Real-time broadcasting of events, programmes, and public announcements across digital platforms.</p></div></div>
+        <div class="service-card reveal reveal-delay-2"><div class="service-icon">&#127909;</div><div><h4>Event &amp; Conference Coverage</h4><p>Professional filming, reporting, and media support for public and private events and ceremonies.</p></div></div>
+        <div class="service-card reveal reveal-delay-3"><div class="service-icon">&#128247;</div><div><h4>Photography Services</h4><p>High-quality photography for editorial, institutional, corporate, and promotional purposes.</p></div></div>
+        <div class="service-card reveal reveal-delay-1"><div class="service-icon">&#127908;</div><div><h4>Concert &amp; Entertainment</h4><p>Multi-camera production and media support for concerts, cultural events, and entertainment programmes.</p></div></div>
+        <div class="service-card reveal reveal-delay-2"><div class="service-icon">&#128187;</div><div><h4>Digital Media Services</h4><p>Online broadcasting, social media distribution, and real-time content delivery for modern audiences.</p></div></div>
+        <div class="service-card reveal reveal-delay-3"><div class="service-icon">&#128172;</div><div><h4>Strategic Communications</h4><p>Media support for government, development partners, and private enterprises with professional delivery.</p></div></div>
+      </div>
+      <div style="text-align:center;margin-top:48px;" class="reveal">
+        <p style="font-size:17px;color:rgba(255,255,255,0.7);margin-bottom:20px;">Interested in working with VMB?</p>
+        <button class="btn-primary" onclick="navigateTo('contact')" style="padding:14px 32px;font-size:15px;">Get in Touch &rarr;</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: CONTACT
+     ═══════════════════════════════════════════════════════ -->
+<div class="page-view" id="page-contact">
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h2>Contact Vanuatu Media Bureau</h2>
+          <p>Whether you are a government institution, private enterprise, development partner, or community organisation, we welcome the opportunity to discuss how VMB can support your media and communications needs.</p>
+          <div class="contact-detail">
+            <div class="contact-icon">&#128205;</div>
+            <div><h4>Office Address</h4><p>Port Vila, Efat&eacute;<br>Republic of Vanuatu</p></div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">&#9993;</div>
+            <div><h4>Email</h4><p>partner@vanuatumediabureau.vu</p></div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">&#128222;</div>
+            <div><h4>Phone</h4><p>+678 XXX XXXX</p></div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">&#127760;</div>
+            <div><h4>Follow Us</h4><p>Facebook &bull; X (Twitter) &bull; YouTube &bull; Instagram</p></div>
+          </div>
+        </div>
+        <div class="contact-form reveal reveal-delay-2">
+          <h3 style="font-family:var(--font-serif);font-size:22px;font-weight:700;margin-bottom:20px;color:var(--text-dark);">Send a Message</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="form-group"><label>First Name</label><input class="form-input" placeholder="Your first name"></div>
+            <div class="form-group"><label>Last Name</label><input class="form-input" placeholder="Your last name"></div>
+          </div>
+          <div class="form-group"><label>Email</label><input class="form-input" type="email" placeholder="you@example.com"></div>
+          <div class="form-group"><label>Inquiry Type</label>
+            <select class="form-select">
+              <option>General Inquiry</option>
+              <option>Media Production Services</option>
+              <option>Partnership Opportunity</option>
+              <option>News Tip / Story Submission</option>
+              <option>Advertising</option>
+              <option>Careers</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea class="form-textarea" placeholder="Tell us how we can help..."></textarea></div>
+          <button class="btn-primary" style="width:100%;padding:14px;font-size:15px;">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map placeholder -->
+  <div style="background:var(--navy-light);height:300px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:15px;">
+    <div style="text-align:center;">
+      <div style="font-size:48px;margin-bottom:10px;">&#127757;</div>
+      <div>Interactive Map &mdash; Port Vila, Vanuatu</div>
+      <div style="font-size:12px;margin-top:4px;">-17.7334&deg; S, 168.3273&deg; E</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ FOOTER (always visible) ═══ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Vanuatu Media Bureau</h3>
+        <p>Rooted in Vanuatu and oriented toward the Pacific, VMB aspires to grow into a platform that informs with responsibility, produces with excellence, and represents the nation with confidence.</p>
+        <div class="footer-social">
+          <a href="#" title="Facebook">f</a>
+          <a href="#" title="X / Twitter">X</a>
+          <a href="#" title="YouTube">&#9654;</a>
+          <a href="#" title="Instagram">&#9673;</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Sections</h4>
+        <ul>
+          <li><a href="#" onclick="navigateTo('home')">News</a></li>
+          <li><a href="#">Politics</a></li>
+          <li><a href="#">Business</a></li>
+          <li><a href="#">Culture</a></li>
+          <li><a href="#">Pacific</a></li>
+          <li><a href="#">Environment</a></li>
+          <li><a href="#">Sport</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>VMB Media</h4>
+        <ul>
+          <li><a href="#">VMB Television</a></li>
+          <li><a href="#">Documentaries</a></li>
+          <li><a href="#">Live Stream</a></li>
+          <li><a href="#">Photo Gallery</a></li>
+          <li><a href="#">Podcast</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Corporate</h4>
+        <ul>
+          <li><a href="#" onclick="navigateTo('about')">About VMB</a></li>
+          <li><a href="#" onclick="navigateTo('about')">Our Team</a></li>
+          <li><a href="#" onclick="navigateTo('services')">Services</a></li>
+          <li><a href="#" onclick="navigateTo('contact')">Partnerships</a></li>
+          <li><a href="#" onclick="navigateTo('contact')">Contact Us</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Vanuatu Media Bureau. All rights reserved. &nbsp;|&nbsp; Port Vila, Vanuatu &nbsp;|&nbsp; <a href="mailto:partner@vanuatumediabureau.vu">partner@vanuatumediabureau.vu</a></p>
+      <p style="margin-top:6px;">The Voice, Identity, and Narrative of a Nation.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<!-- Mobile bottom nav -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-items">
+    <button class="bottom-nav-item active" onclick="navigateTo('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </button>
+    <button class="bottom-nav-item" onclick="toggleSearch()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Search
+    </button>
+    <button class="bottom-nav-item" onclick="navigateTo('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+      VMB TV
+    </button>
+    <button class="bottom-nav-item" onclick="navigateTo('about')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      About
+    </button>
+    <button class="bottom-nav-item" onclick="navigateTo('contact')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Contact
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ JAVASCRIPT ═══ -->
+<script>
+// ─── Date display ───
+const dateEl = document.getElementById('currentDate');
+if(dateEl){
+  const now = new Date();
+  dateEl.textContent = now.toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+}
+
+// ─── SPA Navigation ───
+function navigateTo(page){
+  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active'));
+  const target = document.getElementById('page-'+page);
+  if(target) target.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  // Update nav active states
+  document.querySelectorAll('.nav-link').forEach(a=>a.classList.remove('active'));
+  const activeNav = document.querySelector(`.nav-link[data-page="${page}"]`);
+  if(activeNav) activeNav.classList.add('active');
+  else if(page==='home') document.querySelector('.nav-link[data-page="home"]').classList.add('active');
+
+  // Update bottom nav
+  document.querySelectorAll('.bottom-nav-item').forEach(b=>b.classList.remove('active'));
+
+  // Close mobile nav if open
+  closeMobileNav();
+
+  // Re-trigger reveal animations
+  setTimeout(()=>{ initReveal(); animateCounters(); },100);
+}
+
+// ─── Search Modal ───
+function toggleSearch(){
+  const overlay = document.getElementById('searchOverlay');
+  overlay.classList.toggle('open');
+  if(overlay.classList.contains('open')){
+    setTimeout(()=>document.getElementById('searchInput').focus(),300);
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') document.getElementById('searchOverlay').classList.remove('open');
+  if((e.ctrlKey||e.metaKey)&&e.key==='k'){ e.preventDefault(); toggleSearch(); }
+});
+
+// ─── Mobile Nav ───
+function toggleMobileNav(){
+  document.getElementById('mobileNav').classList.toggle('open');
+  document.getElementById('mobileOverlay').classList.toggle('open');
+  document.getElementById('mobileOverlay').style.display =
+    document.getElementById('mobileNav').classList.contains('open') ? 'block' : 'none';
+  document.getElementById('hamburgerBtn').classList.toggle('open');
+}
+function closeMobileNav(){
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('mobileOverlay').classList.remove('open');
+  document.getElementById('mobileOverlay').style.display = 'none';
+  document.getElementById('hamburgerBtn').classList.remove('open');
+}
+
+// ─── Dark Mode ───
+function toggleTheme(){
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme', isDark?'light':'dark');
+  document.getElementById('themeBtn').innerHTML = isDark ? '&#9790;' : '&#9728;';
+}
+
+// ─── Language Switch (visual only) ───
+function setLang(lang){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// ─── News Filter ───
+function filterNews(cat, btn){
+  document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#newsGrid .news-card').forEach(card=>{
+    if(cat==='all' || card.dataset.category===cat){
+      card.style.display='';
+      card.style.opacity='0'; card.style.transform='translateY(20px)';
+      setTimeout(()=>{ card.style.transition='all 0.4s'; card.style.opacity='1'; card.style.transform='translateY(0)'; },50);
+    } else {
+      card.style.display='none';
+    }
+  });
+}
+
+// ─── Scroll Reveal ───
+function initReveal(){
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){ entry.target.classList.add('visible'); }
+    });
+  },{threshold:0.1, rootMargin:'0px 0px -40px 0px'});
+
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(el));
+}
+
+// ─── Sticky header shadow ───
+window.addEventListener('scroll',()=>{
+  const header = document.getElementById('siteHeader');
+  header.classList.toggle('scrolled', window.scrollY > 50);
+
+  // Back to top button
+  const btn = document.getElementById('backToTop');
+  btn.classList.toggle('visible', window.scrollY > 400);
+});
+
+// ─── Counter animation ───
+function animateCounters(){
+  document.querySelectorAll('.stat-num[data-target]').forEach(el=>{
+    const target = parseInt(el.dataset.target);
+    const duration = 1500;
+    const start = performance.now();
+    function update(now){
+      const elapsed = now - start;
+      const progress = Math.min(elapsed/duration, 1);
+      const eased = 1 - Math.pow(1-progress, 3);
+      el.textContent = Math.round(target * eased);
+      if(progress < 1) requestAnimationFrame(update);
+    }
+    // Only animate if visible
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          requestAnimationFrame(update);
+          observer.unobserve(entry.target);
+        }
+      });
+    },{threshold:0.5});
+    observer.observe(el);
+  });
+}
+
+// ─── Init ───
+document.addEventListener('DOMContentLoaded',()=>{
+  initReveal();
+  animateCounters();
+});
+</script>
+</body>
+</html>

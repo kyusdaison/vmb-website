@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" width="480" height="120">
+  <defs>
+    <!-- Gradient for the icon accent -->
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4842a"/>
+      <stop offset="100%" stop-color="#c9a84c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- === ICON: Abstract signal/broadcast mark === -->
+  <g transform="translate(12, 10)">
+    <!-- Outer arc - broadcast wave -->
+    <path d="M50,95 C18,95 0,72 0,50 C0,22.4 22.4,0 50,0 C77.6,0 100,22.4 100,50 C100,72 82,95 50,95Z" fill="#1a2332"/>
+
+    <!-- Inner negative-space "V" carved from circle -->
+    <path d="M32,28 L50,72 L68,28" fill="none" stroke="url(#accentGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Signal waves emanating right -->
+    <path d="M78,35 C85,40 88,45 88,50 C88,55 85,60 78,65" fill="none" stroke="url(#accentGrad)" stroke-width="3.5" stroke-linecap="round" opacity="0.9"/>
+    <path d="M85,28 C95,36 100,43 100,50 C100,57 95,64 85,72" fill="none" stroke="url(#accentGrad)" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+  </g>
+
+  <!-- === WORDMARK === -->
+  <g transform="translate(128, 18)">
+    <!-- VMB Letters -->
+    <text font-family="'Playfair Display', Georgia, serif" font-weight="800" font-size="62" fill="#1a2332" letter-spacing="3">
+      <tspan>VMB</tspan>
+    </text>
+
+    <!-- Divider line -->
+    <line x1="0" y1="68" x2="195" y2="68" stroke="#d4842a" stroke-width="2.5"/>
+
+    <!-- Tagline -->
+    <text font-family="'Inter', 'Helvetica Neue', sans-serif" font-weight="500" font-size="11.5" fill="#555555" letter-spacing="4.5" y="86">
+      <tspan>VANUATU MEDIA BUREAU</tspan>
+    </text>
+  </g>
+</svg>

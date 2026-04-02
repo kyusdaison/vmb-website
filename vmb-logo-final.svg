@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" width="520" height="200">
+  <defs>
+    <!-- Main flag gradient: Blue → Green → Red -->
+    <linearGradient id="flagMain" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#0088dd"/>
+      <stop offset="15%" stop-color="#00aaee"/>
+      <stop offset="35%" stop-color="#00cc77"/>
+      <stop offset="55%" stop-color="#22bb55"/>
+      <stop offset="75%" stop-color="#cc3333"/>
+      <stop offset="100%" stop-color="#dd2244"/>
+    </linearGradient>
+
+    <!-- Blue wave gradient -->
+    <linearGradient id="blueWave" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0066cc"/>
+      <stop offset="100%" stop-color="#00bbee"/>
+    </linearGradient>
+
+    <!-- Red wave gradient -->
+    <linearGradient id="redWave" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cc2233"/>
+      <stop offset="100%" stop-color="#ee4455"/>
+    </linearGradient>
+
+    <!-- Green bar gradient -->
+    <linearGradient id="greenBars" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#00ee77"/>
+      <stop offset="100%" stop-color="#00aa44"/>
+    </linearGradient>
+
+    <!-- Glow effects -->
+    <filter id="glowBlue" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowRed" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowGreen" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="letterGlow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  LEFT WAVEFORM (blue pulse)                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g filter="url(#glowBlue)">
+    <!-- Flat line leading in -->
+    <line x1="8" y1="72" x2="30" y2="72" stroke="url(#blueWave)" stroke-width="3" stroke-linecap="round"/>
+    <!-- Sine wave ramping up -->
+    <polyline points="30,72 42,72 52,48 62,96 72,32 82,112 90,52 98,92 105,62"
+              fill="none" stroke="url(#blueWave)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  V LETTER                                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g filter="url(#letterGlow)">
+    <!-- V left leg -->
+    <path d="M108,24 L155,130" fill="none" stroke="url(#flagMain)" stroke-width="20" stroke-linecap="round"/>
+    <!-- V right leg -->
+    <path d="M155,130 L202,24" fill="none" stroke="url(#flagMain)" stroke-width="20" stroke-linecap="round"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  CENTER AUDIO EQUALIZER BARS (green)       -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g filter="url(#glowGreen)" opacity="0.85">
+    <rect x="214" y="52" width="4.5" height="40" rx="2" fill="url(#greenBars)"/>
+    <rect x="222" y="38" width="4.5" height="68" rx="2" fill="url(#greenBars)"/>
+    <rect x="230" y="26" width="5" height="92" rx="2.5" fill="url(#greenBars)"/>
+    <rect x="238.5" y="18" width="5" height="108" rx="2.5" fill="url(#greenBars)"/>
+    <rect x="247" y="26" width="5" height="92" rx="2.5" fill="url(#greenBars)"/>
+    <rect x="255.5" y="38" width="4.5" height="68" rx="2" fill="url(#greenBars)"/>
+    <rect x="263.5" y="52" width="4.5" height="40" rx="2" fill="url(#greenBars)"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  M LETTER                                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g filter="url(#letterGlow)">
+    <path d="M278,130 L278,24 L320,95 L362,24 L362,130"
+          fill="none" stroke="url(#flagMain)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  B LETTER                                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g filter="url(#letterGlow)">
+    <!-- Vertical stem -->
+    <path d="M388,130 L388,24" fill="none" stroke="url(#flagMain)" stroke-width="20" stroke-linecap="round"/>
+    <!-- Upper bowl -->
+    <path d="M388,24 L420,24 C448,24 452,50 435,62 L388,62"
+          fill="none" stroke="url(#flagMain)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Lower bowl (wider) -->
+    <path d="M388,62 L425,62 C458,62 462,96 440,110 C435,114 430,118 422,122 L388,130"
+          fill="none" stroke="url(#flagMain)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  RIGHT WAVEFORM (red pulse)                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <g filter="url(#glowRed)">
+    <polyline points="420,72 430,52 440,92 450,32 460,112 470,48 478,88 486,72"
+              fill="none" stroke="url(#redWave)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Flat line trailing out -->
+    <line x1="486" y1="72" x2="512" y2="72" stroke="url(#redWave)" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  TEXT: VANUATU MEDIA BUREAU                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <text x="260" y="166" text-anchor="middle"
+        font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-weight="700"
+        font-size="16" letter-spacing="6" fill="#ffffff">
+    VANUATU MEDIA BUREAU
+  </text>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  TEXT: DYNAMIC VOICES                      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <text x="260" y="188" text-anchor="middle"
+        font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-weight="400"
+        font-size="11" letter-spacing="4" fill="#6699bb" opacity="0.85">
+    DYNAMIC VOICES
+  </text>
+</svg>

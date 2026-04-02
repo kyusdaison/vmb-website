@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300">
+  <defs>
+    <linearGradient id="flagGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#0077cc"/>
+      <stop offset="35%" stop-color="#00aa66"/>
+      <stop offset="65%" stop-color="#00aa66"/>
+      <stop offset="100%" stop-color="#cc2233"/>
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#0a1628"/>
+      <stop offset="100%" stop-color="#0f2035"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="660" height="300" rx="12" fill="url(#bgGrad)"/>
+
+  <!-- Subtle network dots -->
+  <g opacity="0.08" fill="#4499cc">
+    <circle cx="60" cy="40" r="1.5"/><circle cx="150" cy="25" r="1"/><circle cx="250" cy="55" r="1.5"/>
+    <circle cx="400" cy="30" r="1"/><circle cx="520" cy="50" r="1.5"/><circle cx="600" cy="35" r="1"/>
+    <circle cx="100" cy="270" r="1"/><circle cx="300" cy="280" r="1.5"/><circle cx="550" cy="265" r="1"/>
+  </g>
+
+  <!-- Center the logo group -->
+  <g transform="translate(30, 20)">
+    <!-- Left waveform -->
+    <g filter="url(#glow)" opacity="0.7">
+      <polyline points="20,105 40,105 55,70 70,140 85,60 100,145 112,90"
+                fill="none" stroke="#2299ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- V -->
+    <path d="M115,42 L170,168" fill="none" stroke="url(#flagGrad)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M170,168 L225,42" fill="none" stroke="url(#flagGrad)" stroke-width="18" stroke-linecap="round"/>
+
+    <!-- Audio bars -->
+    <g opacity="0.55">
+      <rect x="236" y="65" width="4" height="80" rx="2" fill="#00bb66"/>
+      <rect x="244" y="50" width="4" height="110" rx="2" fill="#00bb66"/>
+      <rect x="252" y="38" width="4" height="134" rx="2" fill="#00cc66"/>
+      <rect x="260" y="50" width="4" height="110" rx="2" fill="#00bb66"/>
+      <rect x="268" y="65" width="4" height="80" rx="2" fill="#00aa66"/>
+    </g>
+
+    <!-- M -->
+    <path d="M282,168 L282,42 L330,120 L378,42 L378,168"
+          fill="none" stroke="url(#flagGrad)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- B -->
+    <path d="M410,168 L410,42" fill="none" stroke="url(#flagGrad)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M410,42 L450,42 C475,42 480,65 460,78 L410,78"
+          fill="none" stroke="url(#flagGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M410,78 L455,78 C485,78 490,108 465,120 C460,123 455,125 448,128 L410,168"
+          fill="none" stroke="url(#flagGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Right waveform -->
+    <g filter="url(#glow)" opacity="0.7">
+      <polyline points="488,105 505,70 520,140 535,55 550,150 565,80 580,105"
+                fill="none" stroke="#ee3344" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Text -->
+    <text x="300" y="210" text-anchor="middle"
+          font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-weight="700"
+          font-size="20" letter-spacing="8" fill="#ffffff">
+      VANUATU MEDIA BUREAU
+    </text>
+    <text x="300" y="236" text-anchor="middle"
+          font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-weight="400"
+          font-size="13" letter-spacing="5" fill="#88aacc" opacity="0.8">
+      DYNAMIC VOICES
+    </text>
+  </g>
+</svg>

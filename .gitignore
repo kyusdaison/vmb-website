@@ -1,0 +1,8 @@
+# Exclude non-web files
+*.mp4
+*.m4a
+*.mp3
+*.pdf
+.omc/
+.DS_Store
+VMB-Logo-Mark.png
